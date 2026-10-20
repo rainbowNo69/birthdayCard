@@ -21,3 +21,15 @@ npx wrangler pages deploy --project-name=xiaojuzi-birthday-19 --branch=main --co
 ```
 
 部署目录只需包含 `index.html`、`music/`、`vendor/` 和 `_headers`。
+
+## 粒子蛋糕版本
+
+页面源文件：`index-particleCake.html`
+
+线上地址：<https://xiaojuzi-birthday-19-particle.pages.dev>
+
+这是独立的 Cloudflare Pages 项目，不会覆盖原版：
+
+```powershell
+npx wrangler pages deploy <部署目录> --project-name=xiaojuzi-birthday-19-particle --branch=main --commit-dirty=true
+```
