@@ -631,7 +631,7 @@
 
     .countdown-halo::before {
       inset: 5%;
-      z-index: -1;
+      z-index: 0;
       border: 1px solid rgba(231, 195, 139, .14);
       box-shadow:
         inset 0 0 60px rgba(212, 137, 86, .07),
@@ -640,7 +640,7 @@
 
     .countdown-halo::after {
       inset: 17%;
-      z-index: -1;
+      z-index: 0;
       border: 1px dashed rgba(231, 195, 139, .12);
       animation: countdownOrbit 18s linear infinite;
     }
@@ -648,6 +648,7 @@
     .countdown-halo > span {
       position: absolute;
       inset: 5%;
+      z-index: 1;
       border-radius: 50%;
       pointer-events: none;
     }
@@ -683,6 +684,8 @@
     }
 
     .countdown-number {
+      position: relative;
+      z-index: 3;
       display: block;
       font-family: var(--display);
       font-size: clamp(170px, 27vw, 300px);
@@ -691,11 +694,11 @@
       line-height: .82;
       letter-spacing: -.06em;
       color: #f6d9a5;
-      background: linear-gradient(145deg, #fff6df 4%, #edc98c 42%, #c88554 78%, #f1d4a0);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, .42)) drop-shadow(0 0 26px rgba(232, 164, 94, .18));
+      opacity: 1;
+      text-shadow:
+        0 18px 38px rgba(0, 0, 0, .46),
+        0 0 30px rgba(232, 164, 94, .24);
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .3));
       transform-origin: center;
     }
 
@@ -704,10 +707,9 @@
     }
 
     @keyframes countdownBeat {
-      0% { opacity: 0; transform: scale(.82); filter: blur(9px) drop-shadow(0 18px 36px rgba(0, 0, 0, .42)); }
-      22% { opacity: 1; transform: scale(1.025); filter: blur(0) drop-shadow(0 18px 36px rgba(0, 0, 0, .42)) drop-shadow(0 0 30px rgba(232, 164, 94, .26)); }
-      84% { opacity: 1; transform: scale(1); }
-      100% { opacity: .32; transform: scale(.97); filter: blur(1px) drop-shadow(0 18px 36px rgba(0, 0, 0, .42)); }
+      0% { opacity: 1; transform: translateY(9px) scale(.94); }
+      38% { opacity: 1; transform: translateY(0) scale(1.025); }
+      100% { opacity: 1; transform: translateY(-3px) scale(1); }
     }
 
     .countdown-caption {
@@ -795,12 +797,6 @@
     #ageCanvas {
       z-index: 2;
       pointer-events: none;
-      transition: opacity .7s ease, transform .7s var(--ease-out);
-    }
-
-    .cake-scene.welcome #ageCanvas {
-      opacity: 0;
-      transform: translateY(-10px);
     }
 
     #cake3d {
@@ -868,42 +864,48 @@
     .welcome-reveal {
       position: absolute;
       z-index: 6;
-      top: clamp(8px, 4.8vh, 38px);
+      top: var(--welcome-top, 40%);
       left: 50%;
-      display: grid;
-      justify-items: center;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: clamp(10px, 1.1vw, 17px);
       width: min(94%, 900px);
       transform: translateX(-50%);
       text-align: center;
       pointer-events: none;
     }
 
-    .welcome-crown {
-      position: relative;
-      width: clamp(65px, 6.5vw, 82px);
-      margin-bottom: clamp(8px, 1.5vh, 16px);
+    .age-crown {
+      position: absolute;
+      z-index: 6;
+      top: var(--age-crown-top, 5%);
+      left: var(--age-center-x, 50%);
+      width: var(--age-crown-width, 82px);
       opacity: 0;
-      transform: translateY(-120px) rotate(-7deg) scale(.72);
+      transform: translate(-50%, -140px) rotate(-7deg) scale(.72);
+      transform-origin: 50% 100%;
       filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .34));
+      pointer-events: none;
     }
 
-    .welcome-crown svg {
+    .age-crown svg {
       display: block;
       width: 100%;
       height: auto;
       overflow: visible;
     }
 
-    .welcome-reveal.show .welcome-crown {
+    .age-crown.show {
       animation: crownDescend 1.75s cubic-bezier(.2, .72, .2, 1) forwards;
     }
 
     @keyframes crownDescend {
-      0% { opacity: 0; transform: translateY(-120px) rotate(-7deg) scale(.72); }
+      0% { opacity: 0; transform: translate(-50%, -140px) rotate(-7deg) scale(.72); }
       22% { opacity: 1; }
-      68% { opacity: 1; transform: translateY(9px) rotate(2.5deg) scale(1.04); }
-      84% { transform: translateY(-3px) rotate(-1.1deg) scale(.99); }
-      100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+      68% { opacity: 1; transform: translate(-50%, 2px) rotate(2.5deg) scale(1.04); }
+      84% { transform: translate(-50%, -4px) rotate(-1.1deg) scale(.99); }
+      100% { opacity: 1; transform: translate(-50%, 0) rotate(0) scale(1); }
     }
 
     .crown-spark {
@@ -932,12 +934,12 @@
     .crown-spark.s2 { top: 41%; right: -10%; width: 4px; height: 4px; }
     .crown-spark.s3 { bottom: 2%; left: 4%; width: 3px; height: 3px; }
 
-    .welcome-reveal.show .crown-spark {
+    .age-crown.show .crown-spark {
       animation: crownSpark 2.4s ease-in-out 1.3s infinite;
     }
 
-    .welcome-reveal.show .crown-spark.s2 { animation-delay: 1.8s; }
-    .welcome-reveal.show .crown-spark.s3 { animation-delay: 2.2s; }
+    .age-crown.show .crown-spark.s2 { animation-delay: 1.8s; }
+    .age-crown.show .crown-spark.s3 { animation-delay: 2.2s; }
 
     @keyframes crownSpark {
       0%, 54%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
@@ -945,29 +947,17 @@
       82% { opacity: .18; transform: scale(.55) rotate(70deg); }
     }
 
-    .welcome-chapter,
     .welcome-reveal h2,
     .welcome-name {
       opacity: 0;
       transform: translateY(12px);
     }
 
-    .welcome-reveal.show .welcome-chapter { animation: welcomeUp .75s ease .42s forwards; }
-    .welcome-reveal.show h2 { animation: welcomeUp .9s var(--ease-out) .62s forwards; }
-    .welcome-reveal.show .welcome-name { animation: welcomeUp .8s var(--ease-out) .92s forwards; }
+    .welcome-reveal.show h2 { animation: welcomeUp .9s var(--ease-out) .42s forwards; }
+    .welcome-reveal.show .welcome-name { animation: welcomeUp .8s var(--ease-out) .72s forwards; }
 
     @keyframes welcomeUp {
       to { opacity: 1; transform: translateY(0); }
-    }
-
-    .welcome-chapter {
-      margin: 0;
-      font-family: var(--sans);
-      font-size: 8px;
-      letter-spacing: .46em;
-      text-indent: .46em;
-      color: rgba(245, 217, 168, .58);
-      text-transform: uppercase;
     }
 
     .welcome-reveal h2 {
@@ -975,9 +965,9 @@
       align-items: baseline;
       justify-content: center;
       gap: .12em;
-      margin: clamp(7px, 1.2vh, 13px) 0 0;
+      margin: 0;
       font-family: var(--display);
-      font-size: clamp(49px, 7.1vw, 94px);
+      font-size: clamp(42px, 5vw, 68px);
       font-weight: 300;
       line-height: .96;
       letter-spacing: -.055em;
@@ -996,13 +986,13 @@
     }
 
     .welcome-name {
-      margin: clamp(10px, 1.6vh, 17px) 0 0;
+      margin: 0;
       font-family: var(--serif);
       font-size: clamp(14px, 1.45vw, 18px);
       font-weight: 400;
-      letter-spacing: .5em;
-      text-indent: .5em;
+      letter-spacing: .32em;
       color: rgba(247, 230, 205, .78);
+      white-space: nowrap;
     }
 
     .cake-bottom {
@@ -1979,29 +1969,16 @@
       }
 
       .welcome-reveal {
-        top: 2px;
         width: 96%;
-      }
-
-      .welcome-crown {
-        width: 62px;
-        margin-bottom: 5px;
-      }
-
-      .welcome-chapter {
-        font-size: 7px;
-        letter-spacing: .34em;
-        text-indent: .34em;
       }
 
       .welcome-reveal h2 {
         gap: .08em;
-        margin-top: 7px;
-        font-size: clamp(42px, 13vw, 62px);
+        font-size: clamp(36px, 11vw, 48px);
       }
 
       .welcome-name {
-        margin-top: 8px;
+        margin: 0;
         font-size: 13px;
       }
 
@@ -2074,22 +2051,12 @@
     }
 
     @media (max-height: 700px) and (min-width: 721px) {
-      .welcome-reveal {
-        top: 0;
-      }
-
-      .welcome-crown {
-        width: 60px;
-        margin-bottom: 3px;
-      }
-
       .welcome-reveal h2 {
-        margin-top: 5px;
-        font-size: clamp(46px, 5.1vw, 70px);
+        font-size: clamp(40px, 4.4vw, 58px);
       }
 
       .welcome-name {
-        margin-top: 7px;
+        margin: 0;
       }
 
       .intro-content h1 {
@@ -2142,13 +2109,16 @@
         transform: none;
       }
 
-      .welcome-reveal.show .welcome-crown,
-      .welcome-reveal.show .welcome-chapter,
+      .age-crown.show,
       .welcome-reveal.show h2,
       .welcome-reveal.show .welcome-name {
         animation: none;
         opacity: 1;
         transform: none;
+      }
+
+      .age-crown.show {
+        transform: translate(-50%, 0);
       }
 
       .crown-spark {
@@ -2219,8 +2189,7 @@
           <div class="cf-flame" style="left: calc(50% + 24px)"></div>
         </div>
 
-        <div class="welcome-reveal" id="welcomeReveal" aria-hidden="true">
-          <div class="welcome-crown" aria-hidden="true">
+        <div class="age-crown" id="ageCrown" aria-hidden="true">
             <svg viewBox="0 0 160 118" role="presentation">
               <defs>
                 <linearGradient id="crownGold" x1="0" y1="0" x2="1" y2="1">
@@ -2245,8 +2214,8 @@
               </g>
             </svg>
             <i class="crown-spark s1"></i><i class="crown-spark s2"></i><i class="crown-spark s3"></i>
-          </div>
-          <p class="welcome-chapter">Chapter Nineteen</p>
+        </div>
+        <div class="welcome-reveal" id="welcomeReveal" aria-hidden="true">
           <h2><span>Happy</span> <em>Birthday</em></h2>
           <p class="welcome-name">小橘子</p>
         </div>
@@ -2376,44 +2345,98 @@
 
       /* ── Music ───────────────────────────────────────────── */
 
-      const audio = $("#bgMusic");
-      const musicBtn = $("#musicBtn");
-      let musicWanted = false;
-      audio.volume = DEFAULT_MUSIC_VOLUME;
+      const Music = (() => {
+        const audio = $("#bgMusic");
+        const musicBtn = $("#musicBtn");
+        const unlockEvents = ["pointerdown", "keydown"];
+        let wanted = true;
+        let micSuspended = false;
+        let unlockAttached = false;
 
-      function syncMusicUI() {
-        const playing = musicWanted && !audio.paused;
-        musicBtn.classList.toggle("playing", playing);
-        musicBtn.setAttribute("aria-pressed", String(playing));
-        musicBtn.setAttribute("aria-label", playing ? "关闭背景音乐" : "播放背景音乐");
-        $(".music-label", musicBtn).textContent = playing ? "Music on" : "Music off";
-      }
+        function syncUI() {
+          const playing = !audio.paused && !audio.ended;
+          musicBtn.classList.toggle("playing", playing);
+          musicBtn.setAttribute("aria-pressed", String(wanted));
+          musicBtn.setAttribute("aria-label", playing ? "关闭背景音乐" : "播放背景音乐");
+          $(".music-label", musicBtn).textContent = wanted ? "Music on" : "Music off";
+        }
 
-      async function playMusic() {
-        musicWanted = true;
+        function removeUnlockListeners() {
+          if (!unlockAttached) return;
+          unlockEvents.forEach(name => document.removeEventListener(name, unlockFromGesture, true));
+          unlockAttached = false;
+        }
+
+        function attachUnlockListeners() {
+          if (unlockAttached) return;
+          unlockEvents.forEach(name => {
+            document.addEventListener(name, unlockFromGesture, { capture: true, passive: true });
+          });
+          unlockAttached = true;
+        }
+
+        function unlockFromGesture(event) {
+          if (!wanted || micSuspended) return;
+          if (event.target instanceof Element && musicBtn.contains(event.target)) return;
+          start({ fromGesture: true });
+        }
+
+        async function start({ fromGesture = false } = {}) {
+          if (!wanted || micSuspended) return false;
+          audio.volume = DEFAULT_MUSIC_VOLUME;
+          try {
+            await audio.play();
+            removeUnlockListeners();
+            syncUI();
+            return true;
+          } catch (_) {
+            if (!micSuspended) {
+              attachUnlockListeners();
+            }
+            syncUI();
+            return false;
+          }
+        }
+
+        function toggle() {
+          if (wanted && !audio.paused) {
+            wanted = false;
+            removeUnlockListeners();
+            audio.pause();
+            syncUI();
+            return;
+          }
+          wanted = true;
+          if (!micSuspended) start({ fromGesture: true });
+          syncUI();
+        }
+
+        function suspendForMicrophone() {
+          micSuspended = true;
+          removeUnlockListeners();
+          if (!audio.paused) audio.pause();
+          syncUI();
+        }
+
+        function restoreFromMicrophone() {
+          micSuspended = false;
+          if (wanted) start({ fromGesture: true });
+          syncUI();
+        }
+
+        musicBtn.addEventListener("click", toggle);
+        audio.addEventListener("play", syncUI);
+        audio.addEventListener("pause", syncUI);
         audio.volume = DEFAULT_MUSIC_VOLUME;
-        try {
-          await audio.play();
-        } catch (_) {
-          musicWanted = false;
-          toast("音乐未能播放，请再轻触一次");
-        }
-        syncMusicUI();
-      }
+        syncUI();
+        start();
 
-      function toggleMusic() {
-        if (audio.paused) {
-          playMusic();
-        } else {
-          musicWanted = false;
-          audio.pause();
-          syncMusicUI();
-        }
-      }
-
-      musicBtn.addEventListener("click", toggleMusic);
-      audio.addEventListener("play", syncMusicUI);
-      audio.addEventListener("pause", syncMusicUI);
+        return {
+          audio,
+          suspendForMicrophone,
+          restoreFromMicrophone
+        };
+      })();
 
       /* ── Starfield, embers and fireworks ─────────────────── */
 
@@ -2807,6 +2830,41 @@
           return points;
         }
 
+        function updateOverlayLayout() {
+          const settledShift = -gap * .055;
+          const finalX1 = W / 2 - gap * .53 + settledShift;
+          const finalX9 = W / 2 + gap * .53 + settledShift;
+          let minX = Infinity;
+          let maxX = -Infinity;
+          let minY = Infinity;
+          let maxY = -Infinity;
+
+          for (const [digit, centerX] of [[one, finalX1], [nine, finalX9]]) {
+            for (const point of digit) {
+              const x = centerX + point.ox;
+              const y = numY + point.oy;
+              minX = Math.min(minX, x);
+              maxX = Math.max(maxX, x);
+              minY = Math.min(minY, y);
+              maxY = Math.max(maxY, y);
+            }
+          }
+
+          const inkWidth = Math.max(1, maxX - minX);
+          const crownWidth = clamp(inkWidth * .72, 60, 112);
+          const crownHeight = crownWidth * 118 / 160;
+          const visibleCrownBase = crownHeight * 107 / 118;
+          const overlap = clamp(fontSize * .038, 3, 6);
+          const crownTop = minY + overlap - visibleCrownBase;
+          const welcomeGap = W < 720 ? 8 : 12;
+          const stage = $("#cakeStage");
+
+          stage.style.setProperty("--age-center-x", `${(minX + maxX) * .5}px`);
+          stage.style.setProperty("--age-crown-top", `${crownTop}px`);
+          stage.style.setProperty("--age-crown-width", `${crownWidth}px`);
+          stage.style.setProperty("--welcome-top", `${maxY + welcomeGap}px`);
+        }
+
         function build() {
           const rect = canvas.getBoundingClientRect();
           W = Math.max(1, rect.width);
@@ -2842,13 +2900,16 @@
             }
           }
 
+          updateOverlayLayout();
+
           if (state === "after") {
+            const settledShift = -gap * .055;
             for (const p of one) {
-              p.x = p.tx;
+              p.x = W / 2 - gap * .53 + settledShift + p.ox;
               p.y = p.ty;
             }
             for (const p of nine) {
-              p.x = p.tx;
+              p.x = W / 2 + gap * .53 + settledShift + p.ox;
               p.y = p.ty;
             }
           }
@@ -3770,9 +3831,11 @@
       function showWelcome() {
         if (welcomeShown || currentScene !== "cake") return;
         welcomeShown = true;
+        const crown = $("#ageCrown");
         const reveal = $("#welcomeReveal");
         scenes.cake.classList.add("welcome");
         reveal.setAttribute("aria-hidden", "false");
+        crown.classList.add("show");
         requestAnimationFrame(() => reveal.classList.add("show"));
         setTimeout(() => {
           $("#toLetterBtn").classList.add("show");
@@ -3803,7 +3866,6 @@
         let failed = false;
         let loudFrames = 0;
         let listenStartedAt = 0;
-        let musicWasPlaying = false;
 
         function setLabel(message, mode) {
           label.textContent = message;
@@ -3813,10 +3875,7 @@
         }
 
         function resumeMusic() {
-          if (!musicWasPlaying || !audio.paused) return;
-          musicWanted = true;
-          audio.volume = DEFAULT_MUSIC_VOLUME;
-          audio.play().catch(() => {});
+          Music.restoreFromMicrophone();
         }
 
         function stopMicrophone() {
@@ -3912,8 +3971,7 @@
           button.disabled = true;
           setLabel("正在请求麦克风…", "requesting");
           hint.textContent = "PLEASE ALLOW MICROPHONE ACCESS";
-          musicWasPlaying = !audio.paused;
-          if (musicWasPlaying) audio.pause();
+          Music.suspendForMicrophone();
 
           try {
             const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -4076,7 +4134,6 @@
       scenes.intro.setAttribute("aria-hidden", "false");
       scenes.cake.setAttribute("aria-hidden", "true");
       scenes.letter.setAttribute("aria-hidden", "true");
-      syncMusicUI();
       startCountdown();
     })();
   </script>
