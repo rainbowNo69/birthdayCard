@@ -2854,8 +2854,10 @@
           const crownWidth = clamp(inkWidth * .72, 60, 112);
           const crownHeight = crownWidth * 118 / 160;
           const visibleCrownBase = crownHeight * 107 / 118;
-          const overlap = clamp(fontSize * .038, 3, 6);
-          const crownTop = minY + overlap - visibleCrownBase;
+          // Keep the solid base above the topmost particles so the crown
+          // visually rests on "19" without covering any of its ink.
+          const crownClearance = clamp(fontSize * .035, 4, 6);
+          const crownTop = minY - visibleCrownBase - crownClearance;
           const welcomeGap = W < 720 ? 8 : 12;
           const stage = $("#cakeStage");
 
