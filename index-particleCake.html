@@ -182,7 +182,7 @@
       z-index: 45;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       padding: clamp(20px, 2.8vw, 38px) clamp(26px, 4.5vw, 66px);
       pointer-events: none;
     }
@@ -584,6 +584,141 @@
       text-transform: uppercase;
     }
 
+    /* ─────────────────────── Countdown ────────────────────── */
+
+    .countdown-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      justify-items: center;
+      width: min(92vw, 620px);
+      text-align: center;
+    }
+
+    .countdown-kicker {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 0 0 clamp(22px, 4vh, 42px);
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: .36em;
+      color: rgba(248, 238, 220, .68);
+    }
+
+    .countdown-kicker i {
+      width: 38px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(225, 188, 131, .7), transparent);
+    }
+
+    .countdown-halo {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(68vw, 430px);
+      aspect-ratio: 1;
+      isolation: isolate;
+    }
+
+    .countdown-halo::before,
+    .countdown-halo::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .countdown-halo::before {
+      inset: 5%;
+      z-index: -1;
+      border: 1px solid rgba(231, 195, 139, .14);
+      box-shadow:
+        inset 0 0 60px rgba(212, 137, 86, .07),
+        0 0 70px rgba(212, 137, 86, .06);
+    }
+
+    .countdown-halo::after {
+      inset: 17%;
+      z-index: -1;
+      border: 1px dashed rgba(231, 195, 139, .12);
+      animation: countdownOrbit 18s linear infinite;
+    }
+
+    .countdown-halo > span {
+      position: absolute;
+      inset: 5%;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .countdown-halo > span::before {
+      content: "";
+      position: absolute;
+      top: 12.5%;
+      left: 12.5%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f7dba8;
+      box-shadow: 0 0 14px 5px rgba(245, 198, 130, .34);
+    }
+
+    .countdown-halo > span:last-of-type {
+      inset: 17%;
+      transform: rotate(142deg);
+    }
+
+    .countdown-halo > span:last-of-type::before {
+      top: 23%;
+      left: 23%;
+      width: 4px;
+      height: 4px;
+      background: #e89b72;
+      box-shadow: 0 0 11px 4px rgba(232, 155, 114, .28);
+    }
+
+    @keyframes countdownOrbit {
+      to { transform: rotate(360deg); }
+    }
+
+    .countdown-number {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(170px, 27vw, 300px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: .82;
+      letter-spacing: -.06em;
+      color: #f6d9a5;
+      background: linear-gradient(145deg, #fff6df 4%, #edc98c 42%, #c88554 78%, #f1d4a0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, .42)) drop-shadow(0 0 26px rgba(232, 164, 94, .18));
+      transform-origin: center;
+    }
+
+    .countdown-number.tick {
+      animation: countdownBeat .94s var(--ease-out) both;
+    }
+
+    @keyframes countdownBeat {
+      0% { opacity: 0; transform: scale(.82); filter: blur(9px) drop-shadow(0 18px 36px rgba(0, 0, 0, .42)); }
+      22% { opacity: 1; transform: scale(1.025); filter: blur(0) drop-shadow(0 18px 36px rgba(0, 0, 0, .42)) drop-shadow(0 0 30px rgba(232, 164, 94, .26)); }
+      84% { opacity: 1; transform: scale(1); }
+      100% { opacity: .32; transform: scale(.97); filter: blur(1px) drop-shadow(0 18px 36px rgba(0, 0, 0, .42)); }
+    }
+
+    .countdown-caption {
+      margin: clamp(8px, 1.5vh, 18px) 0 0;
+      font-family: var(--sans);
+      font-size: 9px;
+      letter-spacing: .38em;
+      text-indent: .38em;
+      color: rgba(245, 217, 168, .55);
+    }
+
     /* ───────────────────────── Cake ───────────────────────── */
 
     .cake-scene {
@@ -660,6 +795,12 @@
     #ageCanvas {
       z-index: 2;
       pointer-events: none;
+      transition: opacity .7s ease, transform .7s var(--ease-out);
+    }
+
+    .cake-scene.welcome #ageCanvas {
+      opacity: 0;
+      transform: translateY(-10px);
     }
 
     #cake3d {
@@ -713,6 +854,155 @@
       font-weight: 400;
       letter-spacing: .08em;
       color: var(--gold-light);
+    }
+
+    .cake-header {
+      transition: opacity .55s ease, transform .7s var(--ease-out);
+    }
+
+    .cake-scene.welcome .cake-header {
+      opacity: 0;
+      transform: translate(-50%, -9px);
+    }
+
+    .welcome-reveal {
+      position: absolute;
+      z-index: 6;
+      top: clamp(8px, 4.8vh, 38px);
+      left: 50%;
+      display: grid;
+      justify-items: center;
+      width: min(94%, 900px);
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .welcome-crown {
+      position: relative;
+      width: clamp(65px, 6.5vw, 82px);
+      margin-bottom: clamp(8px, 1.5vh, 16px);
+      opacity: 0;
+      transform: translateY(-120px) rotate(-7deg) scale(.72);
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .34));
+    }
+
+    .welcome-crown svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .welcome-reveal.show .welcome-crown {
+      animation: crownDescend 1.75s cubic-bezier(.2, .72, .2, 1) forwards;
+    }
+
+    @keyframes crownDescend {
+      0% { opacity: 0; transform: translateY(-120px) rotate(-7deg) scale(.72); }
+      22% { opacity: 1; }
+      68% { opacity: 1; transform: translateY(9px) rotate(2.5deg) scale(1.04); }
+      84% { transform: translateY(-3px) rotate(-1.1deg) scale(.99); }
+      100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+    }
+
+    .crown-spark {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fff2cf;
+      box-shadow: 0 0 12px 4px rgba(246, 207, 143, .42);
+      opacity: 0;
+    }
+
+    .crown-spark::before,
+    .crown-spark::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      background: linear-gradient(90deg, transparent, rgba(255, 238, 197, .92), transparent);
+      transform: translate(-50%, -50%);
+    }
+
+    .crown-spark::before { width: 17px; height: 1px; }
+    .crown-spark::after { width: 1px; height: 17px; background: linear-gradient(transparent, rgba(255, 238, 197, .92), transparent); }
+    .crown-spark.s1 { top: 6%; left: -7%; }
+    .crown-spark.s2 { top: 41%; right: -10%; width: 4px; height: 4px; }
+    .crown-spark.s3 { bottom: 2%; left: 4%; width: 3px; height: 3px; }
+
+    .welcome-reveal.show .crown-spark {
+      animation: crownSpark 2.4s ease-in-out 1.3s infinite;
+    }
+
+    .welcome-reveal.show .crown-spark.s2 { animation-delay: 1.8s; }
+    .welcome-reveal.show .crown-spark.s3 { animation-delay: 2.2s; }
+
+    @keyframes crownSpark {
+      0%, 54%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+      68% { opacity: .92; transform: scale(1) rotate(35deg); }
+      82% { opacity: .18; transform: scale(.55) rotate(70deg); }
+    }
+
+    .welcome-chapter,
+    .welcome-reveal h2,
+    .welcome-name {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .welcome-reveal.show .welcome-chapter { animation: welcomeUp .75s ease .42s forwards; }
+    .welcome-reveal.show h2 { animation: welcomeUp .9s var(--ease-out) .62s forwards; }
+    .welcome-reveal.show .welcome-name { animation: welcomeUp .8s var(--ease-out) .92s forwards; }
+
+    @keyframes welcomeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-chapter {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 8px;
+      letter-spacing: .46em;
+      text-indent: .46em;
+      color: rgba(245, 217, 168, .58);
+      text-transform: uppercase;
+    }
+
+    .welcome-reveal h2 {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: .12em;
+      margin: clamp(7px, 1.2vh, 13px) 0 0;
+      font-family: var(--display);
+      font-size: clamp(49px, 7.1vw, 94px);
+      font-weight: 300;
+      line-height: .96;
+      letter-spacing: -.055em;
+      white-space: nowrap;
+      color: #f8edda;
+      text-shadow: 0 15px 42px rgba(0, 0, 0, .38);
+    }
+
+    .welcome-reveal h2 em {
+      font-weight: 300;
+      letter-spacing: -.04em;
+      background: linear-gradient(100deg, #fff0d4, #edc181 54%, #d28d5d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .welcome-name {
+      margin: clamp(10px, 1.6vh, 17px) 0 0;
+      font-family: var(--serif);
+      font-size: clamp(14px, 1.45vw, 18px);
+      font-weight: 400;
+      letter-spacing: .5em;
+      text-indent: .5em;
+      color: rgba(247, 230, 205, .78);
     }
 
     .cake-bottom {
@@ -1610,6 +1900,36 @@
         transform: translate(-50%, -50%) rotate(-14deg) scaleY(.82);
       }
 
+      .countdown-content {
+        margin-top: 2vh;
+      }
+
+      .countdown-kicker {
+        gap: 11px;
+        margin-bottom: 18px;
+        font-size: 10px;
+        letter-spacing: .28em;
+      }
+
+      .countdown-kicker i {
+        width: 24px;
+      }
+
+      .countdown-halo {
+        width: min(76vw, 340px);
+      }
+
+      .countdown-number {
+        font-size: clamp(152px, 49vw, 220px);
+      }
+
+      .countdown-caption {
+        margin-top: 4px;
+        font-size: 8px;
+        letter-spacing: .28em;
+        text-indent: .28em;
+      }
+
       .intro-name {
         gap: 16px;
         margin-top: 2vh;
@@ -1651,11 +1971,38 @@
       }
 
       .cake-hint {
-        bottom: 19px;
+        display: none;
       }
 
       .hello-nineteen {
         top: 42%;
+      }
+
+      .welcome-reveal {
+        top: 2px;
+        width: 96%;
+      }
+
+      .welcome-crown {
+        width: 62px;
+        margin-bottom: 5px;
+      }
+
+      .welcome-chapter {
+        font-size: 7px;
+        letter-spacing: .34em;
+        text-indent: .34em;
+      }
+
+      .welcome-reveal h2 {
+        gap: .08em;
+        margin-top: 7px;
+        font-size: clamp(42px, 13vw, 62px);
+      }
+
+      .welcome-name {
+        margin-top: 8px;
+        font-size: 13px;
       }
 
       .letter-scene {
@@ -1727,6 +2074,24 @@
     }
 
     @media (max-height: 700px) and (min-width: 721px) {
+      .welcome-reveal {
+        top: 0;
+      }
+
+      .welcome-crown {
+        width: 60px;
+        margin-bottom: 3px;
+      }
+
+      .welcome-reveal h2 {
+        margin-top: 5px;
+        font-size: clamp(46px, 5.1vw, 70px);
+      }
+
+      .welcome-name {
+        margin-top: 7px;
+      }
+
       .intro-content h1 {
         font-size: clamp(72px, 10vw, 132px);
         margin-top: 18px;
@@ -1769,6 +2134,26 @@
         animation-duration: .001s !important;
         animation-iteration-count: 1 !important;
       }
+
+      .countdown-number.tick {
+        animation: none;
+        opacity: 1;
+        filter: drop-shadow(0 18px 36px rgba(0, 0, 0, .42));
+        transform: none;
+      }
+
+      .welcome-reveal.show .welcome-crown,
+      .welcome-reveal.show .welcome-chapter,
+      .welcome-reveal.show h2,
+      .welcome-reveal.show .welcome-name {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .crown-spark {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -1781,42 +2166,28 @@
   <div class="frame" aria-hidden="true"></div>
 
   <header class="topbar">
-    <div class="monogram" aria-label="第十九个生日">
-      <strong>XIX</strong>
-      <i></i>
-      <span>A Birthday Note</span>
-    </div>
-    <div class="edition">A Little Universe · For You</div>
     <button class="music-btn" id="musicBtn" type="button" aria-label="播放背景音乐" aria-pressed="false">
       <span class="music-icon" aria-hidden="true">
         <span class="eq"><span></span><span></span><span></span></span>
       </span>
-      <span class="music-label">Sound on</span>
+      <span class="music-label">Music off</span>
     </button>
   </header>
 
   <main id="app">
-    <section class="scene intro-scene active" id="introScene" aria-label="生日开场">
+    <section class="scene intro-scene active" id="introScene" aria-label="生日倒计时">
       <div class="intro-aura" aria-hidden="true"></div>
       <div class="intro-orbit" aria-hidden="true">
         <span class="orbit-dot"></span>
       </div>
-      <div class="intro-content">
-        <p class="eyebrow">A Night Written In Starlight</p>
-        <h1>
-          <span class="happy">Happy</span>
-          <span class="birthday">Birthday</span>
-        </h1>
-        <div class="intro-name">
-          <i aria-hidden="true"></i>
-          <strong>小橘子</strong>
-          <i aria-hidden="true"></i>
+      <div class="countdown-content">
+        <p class="countdown-kicker"><span>小橘子</span><i aria-hidden="true"></i><span>生日时刻</span></p>
+        <div class="countdown-halo" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <strong class="countdown-number" id="countdownNumber" aria-live="assertive" aria-atomic="true">3</strong>
         </div>
-        <button class="enter-btn" id="beginBtn" type="button">
-          <span>开启今晚的惊喜</span>
-          <span class="btn-arrow" aria-hidden="true">→</span>
-        </button>
-        <p class="intro-note">Click to begin · 建议佩戴耳机</p>
+        <p class="countdown-caption" id="countdownCaption">倒计时即将开始</p>
       </div>
     </section>
 
@@ -1848,8 +2219,36 @@
           <div class="cf-flame" style="left: calc(50% + 24px)"></div>
         </div>
 
-        <div class="hello-nineteen" id="helloNineteen">
-          <span>HELLO</span><strong>19</strong>
+        <div class="welcome-reveal" id="welcomeReveal" aria-hidden="true">
+          <div class="welcome-crown" aria-hidden="true">
+            <svg viewBox="0 0 160 118" role="presentation">
+              <defs>
+                <linearGradient id="crownGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff0c9"/>
+                  <stop offset=".42" stop-color="#e5b76e"/>
+                  <stop offset=".72" stop-color="#b97948"/>
+                  <stop offset="1" stop-color="#f1cd8e"/>
+                </linearGradient>
+                <linearGradient id="crownBand" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f8db9f"/>
+                  <stop offset="1" stop-color="#b87544"/>
+                </linearGradient>
+              </defs>
+              <path d="M25 89 13 31l39 28L80 14l28 45 39-28-12 58Z" fill="url(#crownGold)" stroke="#ffe8b7" stroke-opacity=".65" stroke-linejoin="round" stroke-width="1.4"/>
+              <path d="M25 89Q80 101 135 89l-4 18q-51 12-102 0Z" fill="url(#crownBand)" stroke="#ffe8b7" stroke-opacity=".45" stroke-width="1.2"/>
+              <path d="m40 82 9-24 12 20Zm25 1 15-39 13 39Zm28 0 19-25 8 27Z" fill="#fff1c8" fill-opacity=".24"/>
+              <g fill="#fff4d6" stroke="#c98851" stroke-width="1">
+                <circle cx="13" cy="30" r="4.5"/><circle cx="80" cy="14" r="5"/><circle cx="147" cy="30" r="4.5"/>
+              </g>
+              <g>
+                <circle cx="48" cy="98" r="3.6" fill="#e38f6a"/><circle cx="80" cy="101" r="4.2" fill="#fff2ce"/><circle cx="112" cy="98" r="3.6" fill="#e38f6a"/>
+              </g>
+            </svg>
+            <i class="crown-spark s1"></i><i class="crown-spark s2"></i><i class="crown-spark s3"></i>
+          </div>
+          <p class="welcome-chapter">Chapter Nineteen</p>
+          <h2><span>Happy</span> <em>Birthday</em></h2>
+          <p class="welcome-name">小橘子</p>
         </div>
       </div>
 
@@ -1899,7 +2298,7 @@
 
         <button class="stars-btn" id="starsBtn" type="button" disabled>
           <span class="star-ico" aria-hidden="true"></span>
-          <span id="starsBtnText">点亮星空，接受祝福</span>
+          <span id="starsBtnText">接受祝福，点亮星空</span>
         </button>
       </div>
 
@@ -1912,7 +2311,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <audio id="bgMusic" src="music/orange.mp3" preload="auto" loop></audio>
+  <audio id="bgMusic" src="music/happybirthdaypiano.mp3" preload="auto" loop></audio>
 
   <script src="vendor/three.min.js"></script>
   <script>
@@ -1927,6 +2326,7 @@
       const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
       const easeInOutCubic = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const DEFAULT_MUSIC_VOLUME = .28;
 
       const scenes = {
         intro: $("#introScene"),
@@ -1941,6 +2341,8 @@
       let typedOnce = false;
       let letterTimer = null;
       let toastTimer = null;
+      let countdownTimer = null;
+      let welcomeShown = false;
 
       function toast(message, duration = 1800) {
         const el = $("#toast");
@@ -1977,23 +2379,24 @@
       const audio = $("#bgMusic");
       const musicBtn = $("#musicBtn");
       let musicWanted = false;
+      audio.volume = DEFAULT_MUSIC_VOLUME;
 
       function syncMusicUI() {
         const playing = musicWanted && !audio.paused;
         musicBtn.classList.toggle("playing", playing);
         musicBtn.setAttribute("aria-pressed", String(playing));
         musicBtn.setAttribute("aria-label", playing ? "关闭背景音乐" : "播放背景音乐");
-        $(".music-label", musicBtn).textContent = playing ? "Sound on" : "Sound off";
+        $(".music-label", musicBtn).textContent = playing ? "Music on" : "Music off";
       }
 
       async function playMusic() {
         musicWanted = true;
-        audio.volume = .64;
+        audio.volume = DEFAULT_MUSIC_VOLUME;
         try {
           await audio.play();
         } catch (_) {
           musicWanted = false;
-          toast("轻触页面即可播放音乐");
+          toast("音乐未能播放，请再轻触一次");
         }
         syncMusicUI();
       }
@@ -2642,13 +3045,8 @@
 
             if (t > 4.15) {
               state = "after";
-              $("#helloNineteen").classList.add("show");
-              $("#toLetterBtn").classList.add("show");
               $("#cakeHint").textContent = "A NEW CHAPTER BEGINS";
-              setTimeout(() => {
-                Sky.burst(W * .28, H * .22, "#f8c98c", .85);
-                Sky.burst(W * .73, H * .18, "#e99b78", .7);
-              }, 200);
+              showWelcome();
             }
           } else {
             drawPoints(one, 1, now);
@@ -2800,7 +3198,7 @@
           }
 
           function addTier(radius, height, centerY, icingColor, creamColor, options) {
-            const density = clamp((window.innerWidth * window.innerHeight) / 620000, .74, 1.72);
+            const density = clamp((window.innerWidth * window.innerHeight) / 520000, .9, 2.15);
             const topY = centerY + height / 2;
             const bottomY = centerY - height / 2;
             const bodyCount = Math.round(options.body * density);
@@ -3142,6 +3540,7 @@
           camera.lookAt(0, 1.45, 0);
 
           group = new THREE.Group();
+          group.scale.setScalar(.84);
           scene.add(group);
 
           const glowMaterial = new THREE.SpriteMaterial({
@@ -3368,6 +3767,18 @@
 
       /* ── Cake sequence ───────────────────────────────────── */
 
+      function showWelcome() {
+        if (welcomeShown || currentScene !== "cake") return;
+        welcomeShown = true;
+        const reveal = $("#welcomeReveal");
+        scenes.cake.classList.add("welcome");
+        reveal.setAttribute("aria-hidden", "false");
+        requestAnimationFrame(() => reveal.classList.add("show"));
+        setTimeout(() => {
+          $("#toLetterBtn").classList.add("show");
+        }, reducedMotion ? 260 : 1900);
+      }
+
       function triggerCakeSequence() {
         if (cakeBlown || currentScene !== "cake") return;
         cakeBlown = true;
@@ -3375,12 +3786,7 @@
         $("#cakeStage").classList.remove("interactive");
 
         Cake.blow();
-        Sky.burst(window.innerWidth * .5, window.innerHeight * .46, "#f5c584", .72);
         setTimeout(() => Age.transition(), 380);
-        setTimeout(() => {
-          Sky.firework(window.innerWidth * .16, window.innerHeight * .2, "#f6c98b", .7);
-          Sky.firework(window.innerWidth * .84, window.innerHeight * .16, "#e89a72", .7);
-        }, 4700);
       }
 
       const CandleMic = (() => {
@@ -3409,7 +3815,7 @@
         function resumeMusic() {
           if (!musicWasPlaying || !audio.paused) return;
           musicWanted = true;
-          audio.volume = .64;
+          audio.volume = DEFAULT_MUSIC_VOLUME;
           audio.play().catch(() => {});
         }
 
@@ -3542,10 +3948,32 @@
         return { request };
       })();
 
-      $("#beginBtn").addEventListener("click", () => {
-        playMusic();
-        goTo("cake");
-      });
+      function startCountdown() {
+        const number = $("#countdownNumber");
+        const caption = $("#countdownCaption");
+        let value = 3;
+
+        function showNumber() {
+          number.textContent = String(value);
+          caption.textContent = value === 1 ? "把愿望留在心里" : "生日时刻即将到来";
+          number.classList.remove("tick");
+          void number.offsetWidth;
+          number.classList.add("tick");
+        }
+
+        showNumber();
+        countdownTimer = setInterval(() => {
+          value -= 1;
+          if (value >= 1) {
+            showNumber();
+            return;
+          }
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+          caption.textContent = "现在，轻轻许个愿";
+          setTimeout(() => goTo("cake"), reducedMotion ? 180 : 240);
+        }, 1000);
+      }
 
       $("#blowBtn").addEventListener("click", event => {
         event.stopPropagation();
@@ -3649,6 +4077,7 @@
       scenes.cake.setAttribute("aria-hidden", "true");
       scenes.letter.setAttribute("aria-hidden", "true");
       syncMusicUI();
+      startCountdown();
     })();
   </script>
 </body>
