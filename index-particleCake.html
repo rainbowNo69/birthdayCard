@@ -883,9 +883,11 @@
       left: var(--age-center-x, 50%);
       width: var(--age-crown-width, 82px);
       opacity: 0;
-      transform: translate(-50%, -140px) rotate(-7deg) scale(.72);
+      transform: translate(-50%, -160px) rotate(-9deg) scale(.74);
       transform-origin: 50% 100%;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .34));
+      filter:
+        drop-shadow(0 11px 20px rgba(0, 0, 0, .38))
+        drop-shadow(0 0 12px rgba(232, 166, 98, .16));
       pointer-events: none;
     }
 
@@ -897,14 +899,15 @@
     }
 
     .age-crown.show {
-      animation: crownDescend 1.75s cubic-bezier(.2, .72, .2, 1) forwards;
+      animation: crownDescend 3.1s cubic-bezier(.16, .72, .22, 1) forwards;
     }
 
     @keyframes crownDescend {
-      0% { opacity: 0; transform: translate(-50%, -140px) rotate(-7deg) scale(.72); }
-      22% { opacity: 1; }
-      68% { opacity: 1; transform: translate(-50%, 2px) rotate(2.5deg) scale(1.04); }
-      84% { transform: translate(-50%, -4px) rotate(-1.1deg) scale(.99); }
+      0% { opacity: 0; transform: translate(-50%, -160px) rotate(-9deg) scale(.74); }
+      18% { opacity: .96; transform: translate(-50%, -108px) rotate(-6deg) scale(.82); }
+      54% { opacity: 1; transform: translate(-50%, -30px) rotate(1.8deg) scale(.97); }
+      76% { opacity: 1; transform: translate(-50%, 3px) rotate(2.8deg) scale(1.035); }
+      89% { transform: translate(-50%, -4px) rotate(-1.1deg) scale(.995); }
       100% { opacity: 1; transform: translate(-50%, 0) rotate(0) scale(1); }
     }
 
@@ -933,6 +936,8 @@
     .crown-spark.s1 { top: 6%; left: -7%; }
     .crown-spark.s2 { top: 41%; right: -10%; width: 4px; height: 4px; }
     .crown-spark.s3 { bottom: 2%; left: 4%; width: 3px; height: 3px; }
+    .crown-spark.s4 { top: 1%; right: 13%; width: 3px; height: 3px; }
+    .crown-spark.s5 { bottom: 15%; right: 1%; width: 4px; height: 4px; }
 
     .age-crown.show .crown-spark {
       animation: crownSpark 2.4s ease-in-out 1.3s infinite;
@@ -940,6 +945,8 @@
 
     .age-crown.show .crown-spark.s2 { animation-delay: 1.8s; }
     .age-crown.show .crown-spark.s3 { animation-delay: 2.2s; }
+    .age-crown.show .crown-spark.s4 { animation-delay: 2.65s; }
+    .age-crown.show .crown-spark.s5 { animation-delay: 3.1s; }
 
     @keyframes crownSpark {
       0%, 54%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
@@ -2192,28 +2199,92 @@
         <div class="age-crown" id="ageCrown" aria-hidden="true">
             <svg viewBox="0 0 160 118" role="presentation">
               <defs>
-                <linearGradient id="crownGold" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#fff0c9"/>
-                  <stop offset=".42" stop-color="#e5b76e"/>
-                  <stop offset=".72" stop-color="#b97948"/>
-                  <stop offset="1" stop-color="#f1cd8e"/>
+                <radialGradient id="crownAura">
+                  <stop offset="0" stop-color="#ffd89b" stop-opacity=".46"/>
+                  <stop offset=".48" stop-color="#d7825c" stop-opacity=".16"/>
+                  <stop offset="1" stop-color="#d7825c" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="crownGold" x1="8%" y1="5%" x2="92%" y2="100%">
+                  <stop offset="0" stop-color="#fff4d3"/>
+                  <stop offset=".28" stop-color="#edc77f"/>
+                  <stop offset=".56" stop-color="#bd7547"/>
+                  <stop offset=".78" stop-color="#f0ca8c"/>
+                  <stop offset="1" stop-color="#a96342"/>
+                </linearGradient>
+                <linearGradient id="crownLight" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff6dc"/>
+                  <stop offset=".48" stop-color="#efca87"/>
+                  <stop offset="1" stop-color="#cb8653"/>
+                </linearGradient>
+                <linearGradient id="crownRose" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f7b890"/>
+                  <stop offset=".52" stop-color="#db8061"/>
+                  <stop offset="1" stop-color="#9f4c3d"/>
                 </linearGradient>
                 <linearGradient id="crownBand" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#f8db9f"/>
-                  <stop offset="1" stop-color="#b87544"/>
+                  <stop offset="0" stop-color="#fff0bd"/>
+                  <stop offset=".3" stop-color="#e5b56c"/>
+                  <stop offset=".7" stop-color="#bd7448"/>
+                  <stop offset="1" stop-color="#f0c98a"/>
+                </linearGradient>
+                <linearGradient id="crownPearl" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffffff"/>
+                  <stop offset=".38" stop-color="#fff1cd"/>
+                  <stop offset="1" stop-color="#d69a62"/>
                 </linearGradient>
               </defs>
-              <path d="M25 89 13 31l39 28L80 14l28 45 39-28-12 58Z" fill="url(#crownGold)" stroke="#ffe8b7" stroke-opacity=".65" stroke-linejoin="round" stroke-width="1.4"/>
-              <path d="M25 89Q80 101 135 89l-4 18q-51 12-102 0Z" fill="url(#crownBand)" stroke="#ffe8b7" stroke-opacity=".45" stroke-width="1.2"/>
-              <path d="m40 82 9-24 12 20Zm25 1 15-39 13 39Zm28 0 19-25 8 27Z" fill="#fff1c8" fill-opacity=".24"/>
-              <g fill="#fff4d6" stroke="#c98851" stroke-width="1">
-                <circle cx="13" cy="30" r="4.5"/><circle cx="80" cy="14" r="5"/><circle cx="147" cy="30" r="4.5"/>
+
+              <ellipse cx="80" cy="73" rx="63" ry="38" fill="url(#crownAura)"/>
+              <path d="M23 86 11 40l26 15 10-33 17 27L80 9l16 40 17-27 10 33 26-15-12 46Z" fill="#6d382f" fill-opacity=".34" transform="translate(0 2.2)"/>
+              <path d="M23 86 11 40l26 15 10-33 17 27L80 9l16 40 17-27 10 33 26-15-12 46Z" fill="url(#crownGold)" stroke="#ffeaba" stroke-opacity=".82" stroke-linejoin="round" stroke-width="1.35"/>
+
+              <path d="M29 82 20 49l19 12 8-26 16 22 17-33 17 33 16-22 8 26 19-12-9 33Z" fill="url(#crownRose)" fill-opacity=".42" stroke="#ffe1a6" stroke-opacity=".34" stroke-width=".8"/>
+              <path d="M23 84 11 40l26 15 5 27Z" fill="#fff1c8" fill-opacity=".2"/>
+              <path d="m47 22 17 27-5 33-15 2Z" fill="#ffe5a9" fill-opacity=".22"/>
+              <path d="M80 9 64 49l4 34 12 2Z" fill="#fff4d2" fill-opacity=".27"/>
+              <path d="m96 49 17-27 10 31-15 2Z" fill="#d67e5c" fill-opacity=".2"/>
+              <path d="m123 55 26-15-12 44-19-2Z" fill="#fff0c5" fill-opacity=".16"/>
+
+              <g fill="none" stroke="#fff1ca" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M32 81c1-10 8-17 15-13 5 3 4 10-1 12-4 1-7-2-5-5" stroke-width="1.15" stroke-opacity=".7"/>
+                <path d="M128 81c-1-10-8-17-15-13-5 3-4 10 1 12 4 1 7-2 5-5" stroke-width="1.15" stroke-opacity=".7"/>
+                <path d="M62 78c-5-10-2-21 7-28m29 28c5-10 2-21-7-28" stroke-width="1.05" stroke-opacity=".68"/>
+                <path d="M68 77c-4-7-3-15 3-20m21 20c4-7 3-15-3-20" stroke-width=".85" stroke-opacity=".52"/>
+                <path d="M80 82c-8-7-11-16-7-23 2-4 5-7 7-12 2 5 5 8 7 12 4 7 1 16-7 23Z" fill="url(#crownLight)" fill-opacity=".34" stroke-width="1.05" stroke-opacity=".8"/>
+                <path d="M80 77V57m-5 10 5-5 5 5" stroke-width=".95" stroke-opacity=".76"/>
               </g>
-              <g>
-                <circle cx="48" cy="98" r="3.6" fill="#e38f6a"/><circle cx="80" cy="101" r="4.2" fill="#fff2ce"/><circle cx="112" cy="98" r="3.6" fill="#e38f6a"/>
+
+              <g fill="#f9d99b" stroke="#b86f4b" stroke-width=".65">
+                <path d="m37 54 3 4-3 4-3-4Z"/><path d="m123 54 3 4-3 4-3-4Z"/>
+                <path d="m64 48 2.7 3.6-2.7 3.7-2.7-3.7Z"/><path d="m96 48 2.7 3.6-2.7 3.7-2.7-3.7Z"/>
+              </g>
+
+              <path d="M24 85Q80 99 136 85l-4 20q-52 9-104 0Z" fill="url(#crownBand)" stroke="#ffe8b1" stroke-opacity=".78" stroke-linejoin="round" stroke-width="1.25"/>
+              <g fill="none" stroke="#fff0c2" stroke-linecap="round">
+                <path d="M28 90Q80 103 132 90" stroke-width="1" stroke-opacity=".72"/>
+                <path d="M30 103Q80 113 130 103" stroke-width=".75" stroke-opacity=".56"/>
+              </g>
+
+              <g stroke="#ffe6ae" stroke-width=".75">
+                <path d="M80 91l7 8-7 10-7-10Z" fill="url(#crownRose)"/>
+                <path d="m52 92 4.2 5-4.2 6-4.2-6Z" fill="url(#crownRose)"/>
+                <path d="m108 92 4.2 5-4.2 6-4.2-6Z" fill="url(#crownRose)"/>
+              </g>
+              <g fill="url(#crownPearl)" stroke="#b8754f" stroke-width=".55">
+                <circle cx="80" cy="99" r="3"/><circle cx="40" cy="94" r="1.65"/><circle cx="64" cy="99" r="1.55"/>
+                <circle cx="96" cy="99" r="1.55"/><circle cx="120" cy="94" r="1.65"/>
+              </g>
+
+              <g fill="url(#crownPearl)" stroke="#bb7650" stroke-width=".85">
+                <circle cx="11" cy="40" r="3.7"/><circle cx="47" cy="22" r="4.2"/><circle cx="80" cy="9" r="5.2"/>
+                <circle cx="113" cy="22" r="4.2"/><circle cx="149" cy="40" r="3.7"/>
+              </g>
+              <g fill="#fff8e2" opacity=".9">
+                <circle cx="9.7" cy="38.7" r="1.05"/><circle cx="45.5" cy="20.5" r="1.2"/><circle cx="78.1" cy="7.1" r="1.55"/>
+                <circle cx="111.5" cy="20.5" r="1.2"/><circle cx="147.7" cy="38.7" r="1.05"/>
               </g>
             </svg>
-            <i class="crown-spark s1"></i><i class="crown-spark s2"></i><i class="crown-spark s3"></i>
+            <i class="crown-spark s1"></i><i class="crown-spark s2"></i><i class="crown-spark s3"></i><i class="crown-spark s4"></i><i class="crown-spark s5"></i>
         </div>
         <div class="welcome-reveal" id="welcomeReveal" aria-hidden="true">
           <h2><span>Happy</span> <em>Birthday</em></h2>
@@ -2851,12 +2922,12 @@
           }
 
           const inkWidth = Math.max(1, maxX - minX);
-          const crownWidth = clamp(inkWidth * .72, 60, 112);
+          const crownWidth = clamp(inkWidth * .76, 64, 118);
           const crownHeight = crownWidth * 118 / 160;
-          const visibleCrownBase = crownHeight * 107 / 118;
+          const visibleCrownBase = crownHeight * 110 / 118;
           // Keep the solid base above the topmost particles so the crown
           // visually rests on "19" without covering any of its ink.
-          const crownClearance = clamp(fontSize * .035, 4, 6);
+          const crownClearance = clamp(fontSize * .075, 9, 13);
           const crownTop = minY - visibleCrownBase - crownClearance;
           const welcomeGap = W < 720 ? 8 : 12;
           const stage = $("#cakeStage");
@@ -3841,7 +3912,7 @@
         requestAnimationFrame(() => reveal.classList.add("show"));
         setTimeout(() => {
           $("#toLetterBtn").classList.add("show");
-        }, reducedMotion ? 260 : 1900);
+        }, reducedMotion ? 260 : 3150);
       }
 
       function triggerCakeSequence() {
