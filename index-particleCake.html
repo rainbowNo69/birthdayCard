@@ -6,6 +6,20 @@
   <meta name="theme-color" content="#070a12">
   <title>生日快乐</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070a12'/%3E%3Cpath d='M32 9l4.7 16.3L53 30l-16.3 4.7L32 51l-4.7-16.3L11 30l16.3-4.7z' fill='%23e8c78f'/%3E%3C/svg%3E">
+  <link rel="preload" href="music/happybirthdaypiano.mp3" as="audio" type="audio/mpeg">
+  <script>
+    (() => {
+      const audio = new Audio("music/happybirthdaypiano.mp3");
+      audio.id = "bgMusic";
+      audio.preload = "auto";
+      audio.loop = true;
+      audio.playsInline = true;
+      audio.volume = .28;
+      window.__birthdayMusic = audio;
+      const playback = audio.play();
+      if (playback) playback.catch(() => {});
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -883,7 +897,7 @@
       left: var(--age-center-x, 50%);
       width: var(--age-crown-width, 82px);
       opacity: 0;
-      transform: translate(-50%, -160px) rotate(-9deg) scale(.74);
+      transform: translate(-50%, -220px);
       transform-origin: 50% 100%;
       filter:
         drop-shadow(0 11px 20px rgba(0, 0, 0, .38))
@@ -899,16 +913,13 @@
     }
 
     .age-crown.show {
-      animation: crownDescend 3.1s cubic-bezier(.16, .72, .22, 1) forwards;
+      animation: crownDescend 3.4s cubic-bezier(.4, 0, .2, 1) forwards;
     }
 
     @keyframes crownDescend {
-      0% { opacity: 0; transform: translate(-50%, -160px) rotate(-9deg) scale(.74); }
-      18% { opacity: .96; transform: translate(-50%, -108px) rotate(-6deg) scale(.82); }
-      54% { opacity: 1; transform: translate(-50%, -30px) rotate(1.8deg) scale(.97); }
-      76% { opacity: 1; transform: translate(-50%, 3px) rotate(2.8deg) scale(1.035); }
-      89% { transform: translate(-50%, -4px) rotate(-1.1deg) scale(.995); }
-      100% { opacity: 1; transform: translate(-50%, 0) rotate(0) scale(1); }
+      0% { opacity: 0; transform: translate(-50%, -220px); }
+      12% { opacity: 1; }
+      100% { opacity: 1; transform: translate(-50%, 0); }
     }
 
     .crown-spark {
@@ -940,13 +951,13 @@
     .crown-spark.s5 { bottom: 15%; right: 1%; width: 4px; height: 4px; }
 
     .age-crown.show .crown-spark {
-      animation: crownSpark 2.4s ease-in-out 1.3s infinite;
+      animation: crownSpark 2.4s ease-in-out 3.25s infinite;
     }
 
-    .age-crown.show .crown-spark.s2 { animation-delay: 1.8s; }
-    .age-crown.show .crown-spark.s3 { animation-delay: 2.2s; }
-    .age-crown.show .crown-spark.s4 { animation-delay: 2.65s; }
-    .age-crown.show .crown-spark.s5 { animation-delay: 3.1s; }
+    .age-crown.show .crown-spark.s2 { animation-delay: 3.55s; }
+    .age-crown.show .crown-spark.s3 { animation-delay: 3.85s; }
+    .age-crown.show .crown-spark.s4 { animation-delay: 4.15s; }
+    .age-crown.show .crown-spark.s5 { animation-delay: 4.45s; }
 
     @keyframes crownSpark {
       0%, 54%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
@@ -2351,8 +2362,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <audio id="bgMusic" src="music/happybirthdaypiano.mp3" preload="auto" loop></audio>
-
   <script src="vendor/three.min.js"></script>
   <script>
     (() => {
@@ -2417,7 +2426,8 @@
       /* ── Music ───────────────────────────────────────────── */
 
       const Music = (() => {
-        const audio = $("#bgMusic");
+        const audio = window.__birthdayMusic;
+        if (audio && !audio.isConnected) document.body.appendChild(audio);
         const musicBtn = $("#musicBtn");
         const unlockEvents = ["pointerdown", "keydown"];
         let wanted = true;
@@ -3912,7 +3922,7 @@
         requestAnimationFrame(() => reveal.classList.add("show"));
         setTimeout(() => {
           $("#toLetterBtn").classList.add("show");
-        }, reducedMotion ? 260 : 3150);
+        }, reducedMotion ? 260 : 3500);
       }
 
       function triggerCakeSequence() {
